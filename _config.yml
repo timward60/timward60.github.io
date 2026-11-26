@@ -15,6 +15,7 @@ remote_theme: ngzhio/jekyll-theme-hamilton
 exclude:
   - import.sh
   - start.sh
+  - docker-compose.yml
   - Gemfile
   - Gemfile.lock
 
@@ -23,3 +24,4 @@ disqus: timhward
 author: Tim Ward
 avatar: https://s.gravatar.com/avatar/2c04db64747ec58cd55463eec83f9766?s=256
 paginate: 3
+skin: tim

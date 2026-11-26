@@ -1,0 +1,249 @@
+/**
+ * Colour palette. The `tim` skin (_sass/hamilton/skins/tim.scss) reads these,
+ * so changing a value here recolours the whole site.
+ */
+:root {
+  --bg:            #fbfaf7;
+  --surface:       #f3f1ec;
+  --text:          #1f2328;
+  --text-muted:    #5d6570;
+  --border:        #e6e2da;
+  --border-strong: #cfc9bd;
+  --accent:        #2457c5;
+  --accent-soft:   rgba(36, 87, 197, 0.1);
+
+  --code-bg:       #f3f1ec;
+  --code-text:     #1f2328;
+  --code-comment:  #7a7f87;
+  --code-keyword:  #b4235a;
+  --code-string:   #1d7a46;
+  --code-number:   #9a5b00;
+  --code-name:     #2457c5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:            #15171b;
+    --surface:       #1d2026;
+    --text:          #e4e6ea;
+    --text-muted:    #9aa2ad;
+    --border:        #2a2e35;
+    --border-strong: #3b414a;
+    --accent:        #86aef7;
+    --accent-soft:   rgba(134, 174, 247, 0.14);
+
+    --code-bg:       #1d2026;
+    --code-text:     #e4e6ea;
+    --code-comment:  #7d8590;
+    --code-keyword:  #f28cb1;
+    --code-string:   #8fd6a8;
+    --code-number:   #f0b86e;
+    --code-name:     #86aef7;
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/**
+ * Header
+ */
+.site-header {
+  border-top: 0;
+}
+
+.site-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+
+  &:hover {
+    text-decoration: none;
+    color: var(--accent);
+  }
+}
+
+.site-nav {
+  ul.trigger li a {
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 6px;
+
+    &:hover {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+  }
+
+  .current-page {
+    text-decoration: none;
+    color: var(--accent) !important;
+  }
+}
+
+/**
+ * Sidebar
+ */
+.site-sidebar {
+  font-size: 0.85rem;
+}
+
+.sidebar-section {
+  border-bottom: 0;
+}
+
+.author-avatar {
+  width: 9rem;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--border-strong);
+}
+
+.sidebar-name {
+  margin: 1rem 0 0.15rem;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.sidebar-tagline {
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+ul.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+
+  > li { margin: 0; }
+
+  .social-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 0.6rem;
+
+    &:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+  }
+}
+
+.feed-subscribe {
+  text-align: center;
+  font-weight: 500;
+}
+
+/**
+ * Post list (home page)
+ */
+.post-list li {
+  padding-top: 0;
+  margin-bottom: 1.75rem;
+
+  h2 a {
+    color: var(--text);
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  .post-excerpt {
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.post-meta {
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+}
+
+.pagination li a,
+.pagination li div {
+  border-radius: 8px;
+}
+
+/**
+ * Posts and pages
+ */
+.post-header {
+  padding-top: 2.5rem;
+}
+
+.post-title {
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.post-content {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.1rem;
+  line-height: 1.75;
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-soft);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  img {
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  h2, h3, h4 {
+    letter-spacing: -0.01em;
+  }
+}
+
+code {
+  font-size: 0.88em;
+}
+
+pre {
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+ul.post-tags li {
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/**
+ * Archive pages
+ */
+.taxonomies .taxonomy {
+  font-weight: 500;
+  border-bottom-color: var(--border);
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.post-list-by-taxonomy time {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
