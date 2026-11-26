@@ -1,0 +1,68 @@
+---
+layout: default
+---
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+
+<article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-hero">
+    <div class="container narrow">
+      <a class="back-link" href="{{ '/blog/' | relative_url }}">{% include icon.html name="arrow-left" %} All writing</a>
+      {%- if page.categories.first -%}
+        <p class="eyebrow"><a href="{{ '/categories/' | relative_url }}#{{ page.categories.first | slugify }}">{{ page.categories.first }}</a></p>
+      {%- endif -%}
+      <h1 class="post-title p-name" itemprop="headline">{{ page.title | escape }}</h1>
+      <div class="post-meta">
+        <span>{% include icon.html name="calendar" %} <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+        <span>{% include icon.html name="clock" %} {% include reading-time.html content=content %}</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container post-layout">
+    <aside class="toc" aria-label="On this page" hidden>
+      <p class="toc-title">On this page</p>
+      <nav class="toc-nav"></nav>
+    </aside>
+
+    <div class="post-main">
+      {%- assign post_year = page.date | date: "%Y" | plus: 0 -%}
+      {%- assign this_year = site.time | date: "%Y" | plus: 0 -%}
+      {%- assign age = this_year | minus: post_year -%}
+      {%- if age >= site.archive_notice_years -%}
+        <div class="notice">
+          {% include icon.html name="archive" %}
+          <p>This post is from the archive. It was written in {{ post_year }}, so some tools, links and details may be out of date.</p>
+        </div>
+      {%- endif -%}
+
+      <div class="prose e-content" itemprop="articleBody">
+        {{ content }}
+      </div>
+
+      {%- if page.tags.size > 0 -%}
+        <div class="post-tags">
+          {%- for tag in page.tags -%}
+            <a class="chip" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <nav class="post-pager" aria-label="More posts">
+        {%- if page.previous -%}
+          <a class="pager-card" href="{{ page.previous.url | relative_url }}">
+            <span class="pager-label">{% include icon.html name="arrow-left" %} Previous</span>
+            <span class="pager-title">{{ page.previous.title | escape }}</span>
+          </a>
+        {%- else -%}<span></span>{%- endif -%}
+        {%- if page.next -%}
+          <a class="pager-card next" href="{{ page.next.url | relative_url }}">
+            <span class="pager-label">Next {% include icon.html name="arrow-right" %}</span>
+            <span class="pager-title">{{ page.next.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      </nav>
+
+      {% include comments.html %}
+    </div>
+  </div>
+</article>

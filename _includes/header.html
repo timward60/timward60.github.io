@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+      <span class="brand-mark" aria-hidden="true">TW</span>
+      <span class="brand-name">{{ site.title | escape }}</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      {%- for nav in site.data.navigation -%}
+        {%- assign is_current = false -%}
+        {%- if page.url contains nav.url -%}{%- assign is_current = true -%}{%- endif -%}
+        {%- if nav.url == '/blog/' and page.layout == 'post' -%}{%- assign is_current = true -%}{%- endif -%}
+        {%- if nav.url == '/tags/' and page.url == '/categories/' -%}{%- assign is_current = true -%}{%- endif -%}
+        <a href="{{ nav.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ nav.title | escape }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <span class="when-light">{% include icon.html name="moon" %}</span>
+        <span class="when-dark">{% include icon.html name="sun" %}</span>
+      </button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+        {% include icon.html name="menu" %}
+      </button>
+    </div>
+  </div>
+</header>

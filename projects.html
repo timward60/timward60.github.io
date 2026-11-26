@@ -1,0 +1,13 @@
+---
+layout: page
+title: Projects
+kicker: Selected work
+lead: Research, tools and team projects, each with the posts and papers that go with it.
+permalink: /projects/
+wide: true
+---
+<div class="project-list">
+  {%- for project in site.data.projects -%}
+    {% include project-card.html project=project index=0 detailed=true %}
+  {%- endfor -%}
+</div>

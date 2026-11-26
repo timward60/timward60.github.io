@@ -1,25 +1,25 @@
 ---
 permalink: /404.html
 layout: default
+title: Page not found
+sitemap: false
 ---
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+<section class="not-found">
+  <div class="container narrow">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1 class="page-title">This page wandered off.</h1>
+    <p class="page-lead">The page you're looking for doesn't exist or has moved. Try one of these instead.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ '/' | relative_url }}">Go home</a>
+      <a class="button" href="{{ '/blog/' | relative_url }}">Browse all writing</a>
+    </div>
+    <div class="not-found-list">
+      <p class="eyebrow">Recent posts</p>
+      <ul>
+        {%- for post in site.posts limit: 3 -%}
+          <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>

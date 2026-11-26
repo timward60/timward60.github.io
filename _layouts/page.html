@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="container {% if page.wide %}wide{% else %}narrow{% endif %}">
+    {%- if page.kicker -%}<p class="eyebrow">{{ page.kicker }}</p>{%- endif -%}
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    {%- if page.lead -%}<p class="page-lead">{{ page.lead }}</p>{%- endif -%}
+  </div>
+</section>
+
+<div class="container {% if page.wide %}wide{% else %}narrow{% endif %} page-body">
+  {%- if page.wide -%}
+    {{ content }}
+  {%- else -%}
+    <div class="prose">{{ content }}</div>
+  {%- endif -%}
+</div>

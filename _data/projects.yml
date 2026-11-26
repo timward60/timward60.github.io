@@ -1,0 +1,71 @@
+# Projects shown on the home page (featured: true) and on /projects/.
+# `post` is the permalink of the post that describes the project.
+
+- title: Virtual Machine Work Units on the Grid
+  kicker: Honours thesis · 2008
+  icon: book
+  featured: true
+  summary: >-
+    An architecture that lets e-scientists package grid applications inside
+    virtual machines tailored to their needs, and launch them on existing grids
+    with little or no change to the grid infrastructure.
+  image: /assets/GVA.png
+  stack: [Grid computing, Virtualisation, QEMU, VMware]
+  post: /dynamic-generation-and-execution-of-virtual-machine-work-units-on-the-grid/
+  links:
+    - title: Thesis
+      url: /assets/ward_thesis.pdf
+    - title: Literature review
+      url: /assets/ward_literature_review.pdf
+    - title: Research proposal
+      url: /assets/ward_research_proposal.pdf
+
+- title: Grid Virtual Appliance Packager
+  kicker: Tooling · 2008
+  icon: box
+  featured: true
+  summary: >-
+    Builds Grid Virtual Appliances from a base operating system image plus an
+    application, its data and an output disk, so a grid job runs in exactly
+    the environment it needs.
+  image: /assets/GVA_Creation.png
+  stack: [GVAP, Virtual appliances, OVF]
+  post: /grid-virtual-appliance-packager-gvap/
+
+- title: Marshall
+  kicker: Industry project · 2008
+  icon: layers
+  featured: true
+  summary: >-
+    An intranet documentation system for an industry client, built with three
+    other software engineering students. It documents workflows, screens,
+    reports, fields, tables and databases, and was built with Ruby on Rails.
+  stack: [Ruby on Rails, AJAX, Team project]
+  post: /marshall-an-intranet-documentation-system/
+  links:
+    - title: Presentation
+      url: /assets/Introducing-Marshall-2008.pdf
+
+- title: Grid Virtual Appliance
+  kicker: Research · 2008
+  icon: cpu
+  summary: >-
+    A non-interactive virtual appliance that runs a single grid job and is
+    instantiated many times in parallel across a grid. A small daemon inside
+    the guest launches the scripts passed in from outside.
+  image: /assets/gvad.jpg
+  stack: [GVA, GVAD, OVF]
+  post: /grid-virtual-appliance-gva/
+
+- title: VM Work Units prototype
+  kicker: Prototype · 2008
+  icon: terminal
+  summary: >-
+    The first proof of concept: a Perl script that mounts a VM disk image,
+    injects an application, its input and a launch script, and boots it to
+    produce output.
+  stack: [Perl, QEMU, Disk images]
+  post: /virtual-machines-as-work-units-prototype/
+  links:
+    - title: Script
+      url: /assets/install_run_app.pl

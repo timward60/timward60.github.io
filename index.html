@@ -1,3 +1,111 @@
 ---
-layout: home
+layout: default
 ---
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="pill reveal"><span class="pill-dot"></span> Writing since {{ site.posts.last.date | date: "%Y" }}</p>
+      <h1 class="hero-title reveal">Hi, I'm <span class="gradient-text">Tim&nbsp;Ward</span>.</h1>
+      <p class="hero-lead reveal">
+        {{ site.tagline }} This blog started with my honours research at Monash University:
+        packaging scientific applications inside virtual machines and running them on computing grids.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="button primary" href="{{ '/blog/' | relative_url }}">Read the writing {% include icon.html name="arrow-right" %}</a>
+        <a class="button" href="{{ '/projects/' | relative_url }}">See projects</a>
+      </div>
+      <div class="hero-social reveal">
+        {%- for social in site.data.social -%}
+          <a class="icon-button" href="{{ social.url }}" aria-label="{{ social.title }}" title="{{ social.title }}" rel="me noopener">{% include icon.html name=social.icon %}</a>
+        {%- endfor -%}
+        <a class="icon-button" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="avatar-ring">
+        <img src="{{ site.avatar }}" alt="" width="256" height="256">
+      </div>
+      <div class="float-card fc-1">
+        <span class="fc-value">{{ site.posts.size }}</span>
+        <span class="fc-label">posts</span>
+      </div>
+      <div class="float-card fc-2">
+        <span class="fc-value">{{ site.data.projects.size }}</span>
+        <span class="fc-label">projects</span>
+      </div>
+      <div class="float-card fc-3">
+        <span class="fc-value">{{ site.tags.size }}</span>
+        <span class="fc-label">topics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <a class="text-link" href="{{ '/projects/' | relative_url }}">All projects {% include icon.html name="arrow-right" %}</a>
+    </div>
+
+    <div class="bento">
+      {%- assign featured = site.data.projects | where: "featured", true -%}
+      {%- for project in featured -%}
+        {% include project-card.html project=project index=forloop.index %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">From the blog</p>
+        <h2 class="section-title">Latest writing</h2>
+      </div>
+      <a class="text-link" href="{{ '/blog/' | relative_url }}">All {{ site.posts.size }} posts {% include icon.html name="arrow-right" %}</a>
+    </div>
+
+    <div class="card-grid">
+      {%- for post in site.posts limit: 6 -%}
+        {% include post-card.html post=post %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="topics-panel reveal">
+      <div>
+        <p class="eyebrow">Browse</p>
+        <h2 class="section-title">Topics</h2>
+        <p class="muted">Posts grouped by what they're about.</p>
+      </div>
+      <div class="chip-cloud">
+        {%- assign cats = site.categories | sort -%}
+        {%- for cat in cats -%}
+          <a class="chip chip-lg" href="{{ '/categories/' | relative_url }}#{{ cat[0] | slugify }}">{{ cat[0] }} <span class="chip-count">{{ cat[1].size }}</span></a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Follow along</h2>
+      <p>Get new posts in your feed reader.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %} Subscribe via RSS</a>
+        <a class="button" href="{{ '/about/' | relative_url }}">About me</a>
+      </div>
+    </div>
+  </div>
+</section>

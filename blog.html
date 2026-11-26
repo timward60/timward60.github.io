@@ -1,0 +1,43 @@
+---
+layout: page
+title: Writing
+kicker: The blog
+lead: Everything I've written, newest first. Search by title or filter by topic.
+permalink: /blog/
+wide: true
+---
+<div class="filter-bar reveal">
+  <label class="search">
+    {% include icon.html name="search" %}
+    <input type="search" id="post-search" placeholder="Search posts…" aria-label="Search posts" autocomplete="off">
+  </label>
+  <div class="filter-chips" role="group" aria-label="Filter by topic">
+    <button class="chip is-active" type="button" data-filter="">All <span class="chip-count">{{ site.posts.size }}</span></button>
+    {%- assign cats = site.categories | sort -%}
+    {%- for cat in cats -%}
+      <button class="chip" type="button" data-filter="{{ cat[0] | slugify }}">{{ cat[0] }} <span class="chip-count">{{ cat[1].size }}</span></button>
+    {%- endfor -%}
+  </div>
+</div>
+
+<div class="timeline" id="post-timeline">
+  {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+  {%- for year in years -%}
+    <section class="timeline-year" id="y{{ year.name }}">
+      <h2 class="timeline-heading"><span>{{ year.name }}</span> <span class="muted">{{ year.items.size }} posts</span></h2>
+      <ol class="timeline-list">
+        {%- for post in year.items -%}
+          <li class="timeline-item reveal" data-category="{{ post.categories.first | slugify }}" data-title="{{ post.title | downcase | escape }}">
+            <a href="{{ post.url | relative_url }}">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+              <span class="timeline-title">{{ post.title | escape }}</span>
+              {%- if post.categories.first -%}<span class="chip">{{ post.categories.first }}</span>{%- endif -%}
+              <span class="timeline-rt">{% include reading-time.html content=post.content %}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </section>
+  {%- endfor -%}
+  <p class="empty-state" hidden>No posts match. Try a different search.</p>
+</div>

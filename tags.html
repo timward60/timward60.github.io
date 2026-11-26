@@ -1,0 +1,33 @@
+---
+layout: page
+title: Topics
+kicker: Browse
+lead: Every tag used on the blog. Bigger tags have more posts.
+permalink: /tags/
+wide: true
+---
+{%- assign tags = site.tags | sort -%}
+{%- assign max = 1 -%}
+{%- for tag in tags -%}{%- if tag[1].size > max -%}{%- assign max = tag[1].size -%}{%- endif -%}{%- endfor -%}
+
+<p class="topic-switch"><a class="chip is-active" href="{{ '/tags/' | relative_url }}">Tags</a> <a class="chip" href="{{ '/categories/' | relative_url }}">Categories</a></p>
+
+<div class="tag-cloud reveal">
+  {%- for tag in tags -%}
+    {%- assign weight = tag[1].size | times: 4 | divided_by: max | plus: 1 -%}
+    <a class="tag w{{ weight }}" href="#{{ tag[0] | slugify }}">{{ tag[0] }} <span class="chip-count">{{ tag[1].size }}</span></a>
+  {%- endfor -%}
+</div>
+
+<div class="taxonomy-sections">
+  {%- for tag in tags -%}
+    <section class="taxonomy-section" id="{{ tag[0] | slugify }}">
+      <h2>#{{ tag[0] }} <span class="muted">{{ tag[1].size }}</span></h2>
+      <ul>
+        {%- for post in tag[1] -%}
+          <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endfor -%}
+</div>

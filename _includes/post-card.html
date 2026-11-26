@@ -1,0 +1,15 @@
+{%- assign p = include.post -%}
+<article class="post-card reveal">
+  <a class="post-card-link" href="{{ p.url | relative_url }}">
+    <div class="post-card-meta">
+      {%- if p.categories.first -%}<span class="chip">{{ p.categories.first }}</span>{%- endif -%}
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
+    </div>
+    <h3 class="post-card-title">{{ p.title | escape }}</h3>
+    <p class="post-card-excerpt">{{ p.content | strip_html | strip_newlines | truncatewords: 30 }}</p>
+    <div class="post-card-foot">
+      <span>{% include icon.html name="clock" %} {% include reading-time.html content=p.content %}</span>
+      <span class="read-more">Read {% include icon.html name="arrow-right" %}</span>
+    </div>
+  </a>
+</article>

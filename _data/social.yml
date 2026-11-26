@@ -1,9 +1,9 @@
 - title: GitHub
   url: https://github.com/timward60
-  icon: fab fa-github
+  icon: github
 - title: LinkedIn
   url: https://www.linkedin.com/in/timhward/
-  icon: fab fa-linkedin
+  icon: linkedin
 - title: X
   url: https://x.com/timhward
-  icon: fab fa-x-twitter
+  icon: x

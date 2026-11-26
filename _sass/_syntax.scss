@@ -1,0 +1,17 @@
+// Rouge syntax colours for the always-dark code blocks
+.highlight {
+  .c, .ch, .cd, .cm, .cpf, .c1, .cs { color: #6b7394; font-style: italic; }
+  .cp { color: #8b93b8; }
+  .k, .kd, .kn, .kp, .kr, .kt, .kv { color: #c4a7ff; }
+  .o, .ow { color: #89ddff; }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .s1 { color: #a5e8a0; }
+  .sr, .ss { color: #f7c27a; }
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx, .kc, .no { color: #ff9e7a; }
+  .nf, .fm, .nc, .nn, .ne { color: #7cc4ff; }
+  .na, .nt, .nd { color: #ff8fc8; }
+  .nb, .bp, .vc, .vg, .vi, .nv, .vm { color: #f0b6ff; }
+  .gd { color: #ffb4b4; background: rgba(239, 68, 68, 0.15); }
+  .gi { color: #b4ffc8; background: rgba(34, 197, 94, 0.15); }
+  .gh, .gu { color: #8b93b8; font-weight: 600; }
+  .err { color: inherit; background: none; }
+}

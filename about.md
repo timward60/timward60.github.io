@@ -1,6 +1,8 @@
 ---
 layout: page
 title: About
+kicker: Hello
+lead: A little about me and this blog.
 permalink: /about/
 ---
 

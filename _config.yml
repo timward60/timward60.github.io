@@ -1,27 +1,60 @@
 # Site settings
 title: Tim Timmy Timothy's Blog
+author: Tim Ward
+description: >-
+  Tim Ward's blog: notes on virtualisation, grid computing and building
+  software, from a Monash University honours project onwards.
+tagline: Notes on virtualisation, grid computing and building software.
 email: timward60@outlook.com
 baseurl: ""
 url: "https://www.timhward.net"
+lang: en
+avatar: https://s.gravatar.com/avatar/2c04db64747ec58cd55463eec83f9766?s=512
+logo: /assets/images/icon-512.png
 twitter_username: timhward
-github_username:  timward60
+github_username: timward60
+
+twitter:
+  username: timhward
+  card: summary_large_image
+
+# Comments. Disqus is used until Giscus is configured: to switch, enable
+# Discussions on the repository, install https://github.com/apps/giscus and
+# copy repo_id and category_id from https://giscus.app below.
+disqus: timhward
+giscus:
+  repo: timward60/timward60.github.io
+  repo_id: ""
+  category: Comments
+  category_id: ""
+
+# Posts older than this many years show an "archived" note
+archive_notice_years: 10
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/social-card.png   # default link-preview image
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 
 # Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
 plugins:
   - jekyll-feed
-  - jekyll-theme-hamilton
-  - jekyll-remote-theme
-remote_theme: ngzhio/jekyll-theme-hamilton
+  - jekyll-seo-tag
+  - jekyll-sitemap
 exclude:
   - import.sh
   - start.sh
   - docker-compose.yml
   - Gemfile
   - Gemfile.lock
-
-# jekyll-theme-hamilton settings
-disqus: timhward
-author: Tim Ward
-avatar: https://s.gravatar.com/avatar/2c04db64747ec58cd55463eec83f9766?s=256
-paginate: 3
-skin: tim
+  - vendor

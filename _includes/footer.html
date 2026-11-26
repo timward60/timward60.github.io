@@ -1,0 +1,24 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">TW</span>
+      <div>
+        <p class="footer-title">{{ site.author }}</p>
+        <p class="footer-tagline">{{ site.tagline }}</p>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      {%- for social in site.data.social -%}
+        <a class="icon-button" href="{{ social.url }}" aria-label="{{ social.title }}" title="{{ social.title }}" rel="me noopener">{% include icon.html name=social.icon %}</a>
+      {%- endfor -%}
+      <a class="icon-button" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a>
+    </div>
+  </div>
+  <div class="container footer-meta">
+    {%- assign year_from = site.posts.last.date | date: '%Y' -%}
+    {%- assign year_to = site.time | date: '%Y' -%}
+    <p>© {{ year_from }}–{{ year_to }} {{ site.author }}</p>
+    <p><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a></p>
+  </div>
+</footer>
