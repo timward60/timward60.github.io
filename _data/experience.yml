@@ -1,0 +1,124 @@
+# Work history, newest first. Shown on the home page and on /experience/.
+# Roles with `highlights` get the full card; `earlier` lists earlier roles compactly.
+
+company: Microsoft
+company_since: 2009
+location: San Francisco Bay Area
+
+roles:
+  - title: Principal Software Engineer
+    team: Viva Engage (Yammer)
+    start: Feb 2019
+    end: Present
+    icon: sparkle
+    summary: >-
+      Architecture and technical strategy for the platform behind Viva Engage,
+      from its GraphQL gateway to AI and agent integrations with Microsoft 365 Copilot.
+    highlights:
+      - Defined the architecture and drove delivery of Viva Engage MCP, WorkIQ and agent integrations, connecting Viva Engage to Microsoft 365 Copilot and new agent platforms.
+      - Led the GraphQL API Gateway that powers Viva Engage, scaling it through the jump in usage during the shift to remote work.
+      - Architected the migration of the gateway from Ruby to Java with GraphQL Federation.
+      - Led the Viva Engage APIs on Microsoft Graph (OData) and performance work on the SharePoint web part.
+    stack: [GraphQL Federation, Java, MCP, AI agents, Microsoft Graph, React]
+
+  - title: Principal Software Engineer
+    team: Microsoft Intune
+    start: Jul 2016
+    end: Feb 2019
+    icon: shield
+    summary: >-
+      Technical lead for location- and network-aware device compliance and
+      access policies.
+    highlights:
+      - Architected a cross-platform policy enforcement framework for Android and Windows, letting organisations control device access by location and network.
+      - Defined architecture, platform integration and policy management experiences with partner teams.
+    stack: [Android, Windows, Device management, Security]
+
+  - title: Senior Software Engineer
+    team: Remote Desktop
+    start: Aug 2014
+    end: Jul 2016
+    icon: monitor
+    summary: >-
+      Built the Microsoft Remote Desktop clients for iOS and macOS.
+    highlights:
+      - Delivered features and performance improvements in the iOS and macOS clients for enterprise and consumer customers.
+      - Worked across the client, protocol and service teams on secure, reliable remote connectivity.
+    stack: [iOS, macOS, Swift, Objective-C]
+
+  - title: Senior Software Engineer in Test
+    team: Remote Desktop
+    start: Jan 2009
+    end: Aug 2014
+    icon: terminal
+    summary: >-
+      Test and performance engineering for Remote Desktop and RemoteFX.
+    highlights:
+      - Designed a cross-platform end-to-end test automation framework for the Windows, iOS, macOS and Android clients.
+      - Built performance, image quality and compression analysis tools for hardware- and software-accelerated remote desktop.
+      - Wrote Windows Logo Kit certification tests for RemoteFX hardware encoding and decoding.
+    stack: [C#, Test automation, RemoteFX, Performance]
+
+earlier:
+  - title: Vacation Scholarship Student
+    org: CSIRO ICT Centre
+    when: 2007–2008
+    note: Researched and presented the security exposure of virtual machines.
+  - title: Software Developer & System Administrator
+    org: McCormick
+    when: 2006–2007
+    note: Ran a virtualised Windows server estate and built Lotus Domino workflows.
+  - title: IT Consultant
+    org: Restore
+    when: 2006–2009
+    note: Help desk, network and small IT projects across branches.
+
+education:
+  - title: Bachelor of Software Engineering (Honours)
+    org: Monash University
+    when: 2005–2008
+    note: >-
+      Minor in Business Systems. Honours thesis: Dynamic Generation and Execution
+      of Virtual Machine Work Units on the Grid.
+    url: /assets/ward_thesis.pdf
+    link: Read the thesis
+
+patents:
+  - title: Monitoring and benchmarking client performance from the server side
+    number: US 8,819,171
+    issued: Aug 2014
+    url: https://patents.google.com/patent/US8819171
+    summary: >-
+      Benchmarks the remote desktop experience from the server by measuring
+      rendering, capture and compression, frame timing, available bandwidth and
+      thin-client response times.
+
+awards:
+  - title: Professor Cliff Bellamy Award
+    org: Monash University
+    when: 2008
+    note: Top fourth-year student, Bachelor of Software Engineering.
+  - title: Outstanding Academic Achievement
+    org: Monash University
+    when: 2007
+    note: Bachelor of Software Engineering.
+
+certifications:
+  - title: Bareboat Cruising (ASA 104)
+    org: American Sailing
+    when: 2014
+  - title: Docking Endorsement (ASA 118)
+    org: American Sailing
+    when: 2014
+  - title: Basic Coastal Cruising (ASA 103)
+    org: American Sailing
+    when: 2013
+  - title: Basic Keelboat Sailing (ASA 101)
+    org: American Sailing
+    when: 2013
+  - title: Small Boat Sailing, Heavy Air
+    org: US Sailing
+    when: 2012
+  - title: Certificate III in Information Technology
+    org: ICA30299
+    when: 2003

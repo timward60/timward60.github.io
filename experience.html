@@ -1,0 +1,27 @@
+---
+layout: page
+title: Experience
+kicker: Career
+lead: Seventeen years at Microsoft, from test engineering on Remote Desktop to leading platform and AI architecture for Viva Engage.
+permalink: /experience/
+wide: true
+---
+{%- assign xp = site.data.experience -%}
+{% include experience-timeline.html %}
+
+<section class="xp-earlier reveal">
+  <h2 class="xp-subhead">Before Microsoft</h2>
+  <ul class="earlier-list">
+    {%- for r in xp.earlier -%}
+    <li>
+      <span class="earlier-when">{{ r.when }}</span>
+      <span><strong>{{ r.title }}</strong> · {{ r.org }}<br><span class="muted">{{ r.note }}</span></span>
+    </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+<section id="credentials">
+  <h2 class="xp-subhead reveal">Patents, awards &amp; certifications</h2>
+  {% include credentials.html %}
+</section>

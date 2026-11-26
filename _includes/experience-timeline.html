@@ -1,0 +1,31 @@
+{%- comment -%}
+  Career timeline from _data/experience.yml.
+  include.limit: number of roles to show (default all); include.compact hides highlights.
+{%- endcomment -%}
+{%- assign xp = site.data.experience -%}
+{%- assign limit = include.limit | default: xp.roles.size -%}
+<ol class="xp-timeline">
+  {%- for role in xp.roles limit: limit -%}
+  <li class="xp-item reveal{% if role.end == 'Present' %} is-current{% endif %}">
+    <span class="xp-node">{% include icon.html name=role.icon %}</span>
+    <article class="xp-card">
+      <header class="xp-head">
+        <div>
+          <h3 class="xp-title">{{ role.title }}</h3>
+          <p class="xp-team">{{ xp.company }} · {{ role.team }}</p>
+        </div>
+        <p class="xp-dates">{% if role.end == 'Present' %}<span class="xp-live"></span>{% endif %}{{ role.start }} – {{ role.end }}</p>
+      </header>
+      <p class="xp-summary">{{ role.summary }}</p>
+      {%- unless include.compact -%}
+      <ul class="xp-highlights">
+        {%- for h in role.highlights -%}<li>{{ h }}</li>{%- endfor -%}
+      </ul>
+      {%- endunless -%}
+      <ul class="stack">
+        {%- for s in role.stack -%}<li>{{ s }}</li>{%- endfor -%}
+      </ul>
+    </article>
+  </li>
+  {%- endfor -%}
+</ol>
