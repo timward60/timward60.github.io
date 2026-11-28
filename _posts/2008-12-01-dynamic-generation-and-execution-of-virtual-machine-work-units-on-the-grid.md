@@ -19,4 +19,4 @@ As part of my honours project I wrote a thesis on the dynamic generation and exe
 >
 >  This thesis proposes a flexible Virtual Machine Work Unit architecture that allows e-scientists to easily package their grid applications into a virtual machine that meets the requirements of their grid application. It also documents the utilities which have been developed to launch Virtual Machine Work Units on to existing grids with minimal or no modification to existing grid infrastructure. Virtual Machine Work Units are executed like traditional grid applications without the technical and organisational constraints found in existing grid infrastructures.  
 
-The full thesis can be found [here]({{ site.baseurl }}/assets/ward_thesis.pdf).
+You can read [the full thesis (PDF)]({{ site.baseurl }}/assets/ward_thesis.pdf).

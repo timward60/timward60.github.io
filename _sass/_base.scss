@@ -1,3 +1,13 @@
+// Arial adjusted to Inter's metrics, used until the web font loads (avoids layout shift)
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {

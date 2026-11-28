@@ -16,9 +16,7 @@
     </div>
   </div>
   <div class="container footer-meta">
-    {%- assign year_from = site.posts.last.date | date: '%Y' -%}
-    {%- assign year_to = site.time | date: '%Y' -%}
-    <p>© {{ year_from }}–{{ year_to }} {{ site.author }}</p>
+    <p class="footer-disclaimer">Views are my own and not those of my current or past employers.</p>
     <p><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a></p>
   </div>
 </footer>

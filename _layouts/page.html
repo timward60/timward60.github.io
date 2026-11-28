@@ -5,7 +5,7 @@ layout: default
   <div class="container {% if page.wide %}wide{% else %}narrow{% endif %}">
     {%- if page.kicker -%}<p class="eyebrow">{{ page.kicker }}</p>{%- endif -%}
     <h1 class="page-title">{{ page.title | escape }}</h1>
-    {%- if page.lead -%}<p class="page-lead">{{ page.lead }}</p>{%- endif -%}
+    {%- if page.lead -%}{%- capture years -%}{% include years-since.html %}{%- endcapture -%}<p class="page-lead">{{ page.lead | replace: "%years%", years }}</p>{%- endif -%}
   </div>
 </section>
 

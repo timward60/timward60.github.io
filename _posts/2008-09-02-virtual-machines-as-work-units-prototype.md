@@ -49,4 +49,4 @@ $image_location = $config{"image_location"};
 
 The virtual machine disk image is then mounted and the output is retrieved and copied to the output destination as specified by the user.
 
-The complete perl script can be found [here]({{ site.baseurl }}/assets/install_run_app.pl).
+You can download [the complete Perl script, install_run_app.pl]({{ site.baseurl }}/assets/install_run_app.pl).

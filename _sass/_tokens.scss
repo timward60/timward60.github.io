@@ -1,7 +1,7 @@
 // Design tokens. Colours live in CSS custom properties so the theme toggle
 // can switch them at runtime; everything else reads from these.
 
-$font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 $font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 $font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
@@ -20,19 +20,19 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   --surface: rgba(255, 255, 255, 0.72);
   --surface-strong: rgba(255, 255, 255, 0.92);
   --text: #14161b;
-  --muted: #5b6270;
+  --muted: #424858;
   --border: rgba(20, 22, 27, 0.09);
   --border-strong: rgba(20, 22, 27, 0.18);
-  --accent: #4f46e5;
+  --accent: #3d33b8;
   --accent-2: #c026d3;
   --accent-3: #0891b2;
   --accent-soft: rgba(79, 70, 229, 0.1);
   --accent-glow: rgba(79, 70, 229, 0.22);
   --shadow: 0 1px 2px rgba(20, 22, 27, 0.04), 0 12px 32px -12px rgba(20, 22, 27, 0.14);
   --shadow-lg: 0 2px 4px rgba(20, 22, 27, 0.04), 0 30px 60px -20px rgba(49, 46, 129, 0.28);
-  --aurora-1: rgba(99, 102, 241, 0.28);
-  --aurora-2: rgba(217, 70, 239, 0.2);
-  --aurora-3: rgba(6, 182, 212, 0.2);
+  --aurora-1: rgba(99, 102, 241, 0.22);
+  --aurora-2: rgba(217, 70, 239, 0.15);
+  --aurora-3: rgba(6, 182, 212, 0.15);
   --grid-line: rgba(20, 22, 27, 0.05);
   --paper: #ffffff;
   --show-light: inline-flex;
@@ -45,19 +45,19 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   --surface: rgba(22, 26, 36, 0.62);
   --surface-strong: rgba(22, 26, 36, 0.9);
   --text: #e8eaf0;
-  --muted: #9aa3b5;
+  --muted: #b9c0ce;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
-  --accent: #8b8cff;
+  --accent: #babbff;
   --accent-2: #e879f9;
   --accent-3: #22d3ee;
   --accent-soft: rgba(139, 140, 255, 0.14);
   --accent-glow: rgba(139, 140, 255, 0.3);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 30px 60px -20px rgba(99, 102, 241, 0.35);
-  --aurora-1: rgba(99, 102, 241, 0.35);
-  --aurora-2: rgba(217, 70, 239, 0.22);
-  --aurora-3: rgba(6, 182, 212, 0.22);
+  --aurora-1: rgba(99, 102, 241, 0.26);
+  --aurora-2: rgba(217, 70, 239, 0.16);
+  --aurora-3: rgba(6, 182, 212, 0.16);
   --grid-line: rgba(255, 255, 255, 0.04);
   --paper: #f4f4f6;
   --show-light: none;
@@ -67,6 +67,8 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 :root {
   @include light-theme;
   --gradient: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  // Darker gradient behind white text (keeps 4.5:1 contrast in both themes)
+  --gradient-solid: linear-gradient(120deg, #4f46e5 0%, #a21caf 55%, #0e7490 100%);
   color-scheme: light;
 }
 

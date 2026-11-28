@@ -1,0 +1,31 @@
+{%- comment -%}
+  Structured data describing me, so search engines can tell this Tim Ward
+  apart from others and link the site to my profiles. Built from
+  _data/experience.yml and _data/social.yml; shown on the home, About and
+  Experience pages.
+{%- endcomment -%}
+{%- assign xp = site.data.experience -%}
+{%- assign role = xp.roles.first -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ "/#person" | absolute_url | jsonify }},
+    "name": {{ site.author | jsonify }},
+    "alternateName": ["Timothy Ward", "Tim H. Ward", "Timothy H. Ward"],
+    "url": {{ "/" | absolute_url | jsonify }},
+    "image": {{ site.avatar | jsonify }},
+    "jobTitle": {{ role.title | jsonify }},
+    "description": {{ site.description | strip | jsonify }},
+    "worksFor": { "@type": "Organization", "name": {{ xp.company | jsonify }}, "url": "https://www.microsoft.com" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Monash University", "url": "https://www.monash.edu" },
+    "knowsAbout": ["API platforms", "GraphQL Federation", "Distributed systems", "AI agents", "Model Context Protocol", "Microsoft Graph", "Device management", "Remote desktop", "Virtualisation"],
+    "sameAs": [
+      {%- for s in site.data.social -%}{{ s.url | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%}
+    ]
+  }
+}
+</script>

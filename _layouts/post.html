@@ -8,7 +8,7 @@ layout: default
     <div class="container narrow">
       <a class="back-link" href="{{ '/blog/' | relative_url }}">{% include icon.html name="arrow-left" %} All writing</a>
       {%- if page.categories.first -%}
-        <p class="eyebrow"><a href="{{ '/categories/' | relative_url }}#{{ page.categories.first | slugify }}">{{ page.categories.first }}</a></p>
+        <p class="eyebrow"><a href="{{ '/blog/' | relative_url }}#topic={{ page.categories.first | slugify }}">{{ page.categories.first }}</a></p>
       {%- endif -%}
       <h1 class="post-title p-name" itemprop="headline">{{ page.title | escape }}</h1>
       <div class="post-meta">

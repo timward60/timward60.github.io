@@ -144,17 +144,7 @@
 
 .project-card-lg .project-title { font-size: 1.6rem; }
 
-/* Topics + CTA */
-.topics-panel {
-  display: grid;
-  gap: 2rem;
-  padding: 2rem;
-  @include up($bp-md) {
-    grid-template-columns: 1fr 2fr;
-    padding: 2.5rem;
-  }
-}
-
+/* CTA */
 .cta {
   overflow: hidden;
   padding: 3rem 2rem;

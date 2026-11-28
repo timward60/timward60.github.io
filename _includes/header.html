@@ -10,7 +10,6 @@
         {%- assign is_current = false -%}
         {%- if page.url contains nav.url -%}{%- assign is_current = true -%}{%- endif -%}
         {%- if nav.url == '/blog/' and page.layout == 'post' -%}{%- assign is_current = true -%}{%- endif -%}
-        {%- if nav.url == '/tags/' and page.url == '/categories/' -%}{%- assign is_current = true -%}{%- endif -%}
         <a href="{{ nav.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ nav.title | escape }}</a>
       {%- endfor -%}
     </nav>

@@ -21,4 +21,4 @@ As part of my honours project I conducted a literature review of virtual machine
 >
 > Finally this review will examine how platform virtual machine work units can be orchestrated across the grid including the configuration, deployment and execution of such units.  
 
-My literature review can be accessed [here]({{ site.baseurl }}/assets/ward_literature_review.pdf).
+You can read [my literature review on virtual machines for grid computing (PDF)]({{ site.baseurl }}/assets/ward_literature_review.pdf).

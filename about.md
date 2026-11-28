@@ -4,10 +4,11 @@ title: About
 kicker: Hello
 lead: Principal Software Engineer at Microsoft, based in the San Francisco Bay Area.
 permalink: /about/
+description: "About Tim Ward, Principal Software Engineer at Microsoft: from Monash University in Melbourne to Remote Desktop, Intune and Viva Engage."
 ---
 
 Hi, I'm Tim Ward. I'm a Principal Software Engineer at Microsoft, where I lead
-architecture for the platform behind [Viva Engage](https://www.microsoft.com/microsoft-viva/engage).
+architecture for the API platform behind [Viva Engage](https://www.microsoft.com/microsoft-viva/engage).
 Most recently that has meant Viva Engage MCP, WorkIQ and the integrations that let
 Microsoft 365 Copilot and AI agents work with Engage, built on the GraphQL API
 gateway my team moved from Ruby to Java with GraphQL Federation.

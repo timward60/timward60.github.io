@@ -1,0 +1,14 @@
+{%- comment -%}
+  Whole years since a "YYYY-MM" date (default: when I joined Microsoft).
+  Worked out at build time, then kept current in the browser by site.js,
+  so the number stays right without a rebuild.
+  Usage: {% include years-since.html %} or {% include years-since.html since="2016-07" %}
+{%- endcomment -%}
+{%- assign since = include.since | default: site.data.experience.company_since | append: "" -%}
+{%- assign sy = since | slice: 0, 4 | plus: 0 -%}
+{%- assign sm = since | slice: 5, 2 | plus: 0 -%}
+{%- assign ny = site.time | date: "%Y" | plus: 0 -%}
+{%- assign nm = site.time | date: "%m" | plus: 0 -%}
+{%- assign yrs = ny | minus: sy -%}
+{%- if nm < sm -%}{%- assign yrs = yrs | minus: 1 -%}{%- endif -%}
+<span data-years-since="{{ since }}">{{ yrs }}</span>

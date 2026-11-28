@@ -6,6 +6,15 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
+  /* Keep year counts current between rebuilds (values are also set at build time) */
+  var now = new Date();
+  $$("[data-years-since]").forEach(function (el) {
+    var parts = el.getAttribute("data-years-since").split("-");
+    var years = now.getFullYear() - Number(parts[0]);
+    if (now.getMonth() + 1 < Number(parts[1] || 1)) years--;
+    el.textContent = years;
+  });
+
   /* Theme toggle: remembers an explicit choice, otherwise follows the OS */
   function currentTheme() {
     return root.getAttribute("data-theme") ||
@@ -122,6 +131,11 @@
         apply();
       });
     });
+
+    // Posts link to /blog/#topic=<slug> to open the list filtered by their category
+    var m = location.hash.match(/^#topic=([\w-]+)$/);
+    var preset = m && $('.filter-chips .chip[data-filter="' + m[1] + '"]');
+    if (preset) preset.click();
   }
 
   /* Posts: heading anchors and table of contents */

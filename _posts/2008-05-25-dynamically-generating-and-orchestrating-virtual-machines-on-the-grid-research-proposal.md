@@ -20,4 +20,4 @@ The following is an excerpt taken from my honours project research proposal.
 >  
 > One approach to reducing the effort required for developing grid applications is using virtualisation to abstract resource characteristics and allow e-Scientists to define their own run-time environment for an experiment application[3]. Using this approach removes potential application development issues such as portability from the e-Scientist’s responsibility. This can be achieved by using platform virtual machines, which emulate a complete machine including its hardware, operating system, and software. However this method still poses some problems for e-Scientists as the configuration of such environments can be time consuming and requires knowledge of operating systems concepts and system administration.
 
-The complete research proposal can be found [here]({{ site.baseurl }}/assets/ward_research_proposal.pdf).
+You can read [the complete research proposal (PDF)]({{ site.baseurl }}/assets/ward_research_proposal.pdf).

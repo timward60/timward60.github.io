@@ -4,14 +4,16 @@ title: Projects
 kicker: Where it started
 lead: My honours research and university projects at Monash, each with the posts and papers that go with it. For my work at Microsoft, see my experience.
 permalink: /projects/
+description: "Tim Ward's honours research at Monash University on virtual machines as work units on computing grids, with papers and the full thesis."
 wide: true
 ---
 <div class="project-note reveal">
   {% include icon.html name="briefcase" %}
-  <p>Looking for my professional work? I've spent {{ site.time | date: "%Y" | minus: site.data.experience.company_since }}+ years at Microsoft on Viva Engage, Intune and Remote Desktop.</p>
+  <p>Looking for my professional work? I've spent {% include years-since.html %}+ years at Microsoft on Viva Engage, Intune and Remote Desktop.</p>
   <a class="text-link" href="{{ '/experience/' | relative_url }}">See my experience {% include icon.html name="arrow-right" %}</a>
 </div>
 
+<h2 class="xp-subhead reveal">Honours research and university projects</h2>
 <div class="project-list" id="research">
   {%- for project in site.data.projects -%}
     {% include project-card.html project=project index=0 detailed=true %}

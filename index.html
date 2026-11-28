@@ -2,8 +2,6 @@
 layout: default
 ---
 {%- assign xp = site.data.experience -%}
-{%- assign now_year = site.time | date: "%Y" | plus: 0 -%}
-{%- assign ms_years = now_year | minus: xp.company_since -%}
 {%- assign current = xp.roles.first -%}
 <section class="hero">
   <div class="container hero-inner">
@@ -11,7 +9,7 @@ layout: default
       <p class="pill reveal"><span class="pill-dot"></span> {{ current.title }} at {{ xp.company }}</p>
       <h1 class="hero-title reveal">Hi, I'm <span class="gradient-text">Tim&nbsp;Ward</span>.</h1>
       <p class="hero-lead reveal">
-        I design platforms and APIs at Microsoft. Today I lead the architecture behind
+        I design platforms and APIs at Microsoft. Today I lead architecture for the API platform behind
         Viva Engage, from its GraphQL gateway to the integrations that connect it with
         Microsoft&nbsp;365 Copilot and AI agents. Before that: device security in Intune,
         and Remote Desktop on iOS and macOS.
@@ -33,16 +31,12 @@ layout: default
         <img src="{{ site.avatar }}" alt="" width="256" height="256">
       </div>
       <div class="float-card fc-1">
-        <span class="fc-value">{{ ms_years }}+ yrs</span>
+        <span class="fc-value">{% include years-since.html %}+ yrs</span>
         <span class="fc-label">at Microsoft</span>
       </div>
       <div class="float-card fc-2">
         <span class="fc-value">3</span>
         <span class="fc-label">Microsoft products</span>
-      </div>
-      <div class="float-card fc-3">
-        <span class="fc-value">AI agents</span>
-        <span class="fc-label">current focus</span>
       </div>
     </div>
   </div>

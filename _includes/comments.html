@@ -33,6 +33,13 @@
 {%- elsif site.disqus and jekyll.environment == "production" -%}
   <section class="comments" id="comments">
     <h2 class="comments-title">Comments</h2>
+    {%- comment -%}
+      Disqus loads only when asked: it is heavy and brings third-party
+      cookies and trackers. It loads straight away when the link
+      points at the comments (#comments or #disqus_thread).
+    {%- endcomment -%}
+    <p class="comments-intro muted">Comments are hosted by Disqus, which sets third-party cookies.</p>
+    <button class="button comments-load" type="button">Show comments</button>
     <div id="disqus_thread"></div>
     <script>
       var disqus_config = function () {
@@ -40,10 +47,20 @@
         this.page.identifier = "{{ page.url | absolute_url }}";
       };
       (function () {
-        var d = document, s = d.createElement("script");
-        s.src = "https://{{ site.disqus }}.disqus.com/embed.js";
-        s.setAttribute("data-timestamp", +new Date());
-        (d.head || d.body).appendChild(s);
+        var btn = document.querySelector(".comments-load");
+        var intro = document.querySelector(".comments-intro");
+        function load() {
+          if (load.done) return;
+          load.done = true;
+          btn.remove();
+          if (intro) intro.remove();
+          var d = document, s = d.createElement("script");
+          s.src = "https://{{ site.disqus }}.disqus.com/embed.js";
+          s.setAttribute("data-timestamp", +new Date());
+          (d.head || d.body).appendChild(s);
+        }
+        btn.addEventListener("click", load);
+        if (/^#(comments|disqus_thread|comment-)/.test(location.hash)) load();
       })();
     </script>
   </section>

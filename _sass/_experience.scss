@@ -41,7 +41,7 @@
 
   .is-current & {
     border-color: transparent;
-    background: var(--gradient);
+    background: var(--gradient-solid);
     color: #fff;
     box-shadow: 0 10px 30px -10px var(--accent-glow);
   }
@@ -225,7 +225,7 @@
   height: 2.6rem;
   margin-bottom: 1rem;
   border-radius: 0.8rem;
-  background: var(--gradient);
+  background: var(--gradient-solid);
   color: #fff;
   box-shadow: 0 10px 30px -12px var(--accent-glow);
   .icon { width: 1.2rem; height: 1.2rem; }
@@ -339,7 +339,7 @@
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 1rem;
-  background: var(--gradient);
+  background: var(--gradient-solid);
   color: #fff;
   box-shadow: 0 14px 30px -12px var(--accent-glow);
   .icon { width: 1.5rem; height: 1.5rem; }
@@ -373,3 +373,5 @@
   transition: color 0.2s ease;
   .icon { width: 0.85rem; height: 0.85rem; transition: transform 0.25s $ease; }
 }
+
+.xp-subhead-first { margin-top: 0; }

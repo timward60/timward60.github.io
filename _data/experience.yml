@@ -2,7 +2,7 @@
 # Roles with `highlights` get the full card; `earlier` lists earlier roles compactly.
 
 company: Microsoft
-company_since: 2009
+company_since: "2009-01"   # year-month you joined; drives the "N years" counts
 location: San Francisco Bay Area
 
 roles:
@@ -17,7 +17,7 @@ roles:
     end: Present
     icon: sparkle
     summary: >-
-      Architecture and technical strategy for the platform behind Viva Engage,
+      Architecture and technical strategy for the API platform behind Viva Engage,
       from its GraphQL gateway to AI and agent integrations with Microsoft 365 Copilot.
     highlights:
       - Defined the architecture and drove delivery of Viva Engage MCP, WorkIQ and agent integrations, connecting Viva Engage to Microsoft 365 Copilot and new agent platforms.
