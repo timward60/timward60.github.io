@@ -8,6 +8,11 @@ location: San Francisco Bay Area
 roles:
   - title: Principal Software Engineer
     team: Viva Engage (Yammer)
+    product:
+      name: Microsoft Viva Engage
+      url: https://www.microsoft.com/microsoft-viva/engage
+      blurb: Communities, conversations and leadership engagement across Microsoft 365.
+      image: # e.g. /assets/images/products/viva-engage.png
     start: Feb 2019
     end: Present
     icon: sparkle
@@ -23,6 +28,11 @@ roles:
 
   - title: Principal Software Engineer
     team: Microsoft Intune
+    product:
+      name: Microsoft Intune
+      url: https://www.microsoft.com/security/business/microsoft-intune
+      blurb: Cloud endpoint management and device compliance for organisations.
+      image: # e.g. /assets/images/products/intune.png
     start: Jul 2016
     end: Feb 2019
     icon: shield
@@ -37,6 +47,11 @@ roles:
   - title: Senior Software Engineer
     team: Remote Desktop
     start: Aug 2014
+    product:
+      name: Remote Desktop for iOS and macOS
+      url: https://learn.microsoft.com/windows-app/overview
+      blurb: Now Windows App, Microsoft's client for remote PCs and Cloud PCs.
+      image: # e.g. /assets/images/products/remote-desktop.png
     end: Jul 2016
     icon: monitor
     summary: >-
@@ -49,6 +64,11 @@ roles:
   - title: Senior Software Engineer in Test
     team: Remote Desktop
     start: Jan 2009
+    product:
+      name: Remote Desktop Services and RemoteFX
+      url: https://learn.microsoft.com/windows-server/remote/remote-desktop-services/welcome-to-rds
+      blurb: Remote desktops and apps on Windows Server.
+      image: # e.g. /assets/images/products/remotefx.png
     end: Aug 2014
     icon: terminal
     summary: >-

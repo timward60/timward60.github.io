@@ -1,30 +1,56 @@
 {%- comment -%}
   Career timeline from _data/experience.yml.
   include.limit: number of roles to show (default all); include.compact hides highlights.
+  Each role's `product` adds a panel linking to the product's official site. Set
+  product.image to a screenshot to show it; otherwise a styled placeholder is shown.
 {%- endcomment -%}
 {%- assign xp = site.data.experience -%}
 {%- assign limit = include.limit | default: xp.roles.size -%}
 <ol class="xp-timeline">
   {%- for role in xp.roles limit: limit -%}
+  {%- assign pr = role.product -%}
   <li class="xp-item reveal{% if role.end == 'Present' %} is-current{% endif %}">
     <span class="xp-node">{% include icon.html name=role.icon %}</span>
-    <article class="xp-card">
-      <header class="xp-head">
-        <div>
-          <h3 class="xp-title">{{ role.title }}</h3>
-          <p class="xp-team">{{ xp.company }} · {{ role.team }}</p>
-        </div>
-        <p class="xp-dates">{% if role.end == 'Present' %}<span class="xp-live"></span>{% endif %}{{ role.start }} – {{ role.end }}</p>
-      </header>
-      <p class="xp-summary">{{ role.summary }}</p>
-      {%- unless include.compact -%}
-      <ul class="xp-highlights">
-        {%- for h in role.highlights -%}<li>{{ h }}</li>{%- endfor -%}
-      </ul>
-      {%- endunless -%}
-      <ul class="stack">
-        {%- for s in role.stack -%}<li>{{ s }}</li>{%- endfor -%}
-      </ul>
+    <article class="xp-card{% if pr %} has-product{% endif %}">
+      <div class="xp-main">
+        <header class="xp-head">
+          <div>
+            <h3 class="xp-title">{{ role.title }}</h3>
+            <p class="xp-team">{{ xp.company }} · {{ role.team }}</p>
+          </div>
+          <p class="xp-dates">{% if role.end == 'Present' %}<span class="xp-live"></span>{% endif %}{{ role.start }} – {{ role.end }}</p>
+        </header>
+        <p class="xp-summary">{{ role.summary }}</p>
+        {%- unless include.compact -%}
+        <ul class="xp-highlights">
+          {%- for h in role.highlights -%}<li>{{ h }}</li>{%- endfor -%}
+        </ul>
+        {%- endunless -%}
+        <ul class="stack">
+          {%- for s in role.stack -%}<li>{{ s }}</li>{%- endfor -%}
+        </ul>
+      </div>
+
+      {%- if pr -%}
+      <a class="xp-product" href="{{ pr.url }}" rel="noopener" aria-label="{{ pr.name }} official site">
+        <span class="xp-shot{% unless pr.image %} is-placeholder{% endunless %}">
+          <span class="xp-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          {%- if pr.image -%}
+            <img src="{{ pr.image | relative_url }}" alt="Screenshot of {{ pr.name }}" loading="lazy">
+          {%- else -%}
+            <span class="xp-shot-art" aria-hidden="true">
+              <span class="xp-shot-icon">{% include icon.html name=role.icon %}</span>
+              <span class="xp-shot-lines"><i></i><i></i><i></i></span>
+            </span>
+          {%- endif -%}
+        </span>
+        <span class="xp-product-meta">
+          <strong>{{ pr.name }}</strong>
+          {%- unless include.compact -%}<span class="muted">{{ pr.blurb }}</span>{%- endunless -%}
+          <span class="xp-product-link">Official site {% include icon.html name="external" %}</span>
+        </span>
+      </a>
+      {%- endif -%}
     </article>
   </li>
   {%- endfor -%}

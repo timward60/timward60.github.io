@@ -33,7 +33,7 @@ I'm a keen sailor, with American Sailing certifications up to bareboat cruising.
 
 ## Elsewhere
 
-- [Experience]({{ '/experience/' | relative_url }}): roles, patent, awards and certifications
+- [Experience]({{ '/experience/' | relative_url }}): roles, education and certifications
 - [LinkedIn](https://www.linkedin.com/in/timhward/)
 - [GitHub](https://github.com/timward60)
 - [Honours thesis]({{ '/assets/ward_thesis.pdf' | relative_url }}) (PDF)
